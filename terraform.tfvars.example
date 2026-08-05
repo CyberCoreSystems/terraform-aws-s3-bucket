@@ -1,0 +1,75 @@
+# ==============================================================================
+#  aws-s3-bucket — terraform.tfvars
+# ==============================================================================
+#  Copy this file to `terraform.tfvars`, set the values, then run:
+#      tofu init && tofu apply        (or:  terraform init && terraform apply)
+#
+# AUTHENTICATION — AWS:
+#   The AWS provider authenticates exactly like the AWS SDK/CLI, resolving
+#   credentials through a fixed precedence chain and (separately) requiring a
+#   region.
+#   Quick start: aws sso login --profile <name> (or `aws configure sso`
+#   first-time setup; `aws configure` for static keys). The SDK/Terraform read
+#   the SSO/credential cache automatically.
+#   Environment variables Terraform reads:
+#     AWS_ACCESS_KEY_ID  (secret) — Access key ID for static/temporary credentials.
+#     AWS_SECRET_ACCESS_KEY  (secret) — Secret access key paired with the access key ID.
+#     AWS_SESSION_TOKEN  (secret) — Session token for temporary (STS) credentials.
+#     AWS_REGION — Target AWS region (required); preferred over AWS_DEFAULT_REGION.
+#     AWS_DEFAULT_REGION — Legacy region variable; used if AWS_REGION is unset.
+#   Full guide (auth + remote state):  docs/CONNECTING-PROVIDERS.md#aws
+#
+#  Secrets below read "REPLACE_ME" — never commit real secrets. Prefer
+#  TF_VAR_<name> environment variables or a secrets manager.
+#  Status: static-validated, live-test pending (see README.md).
+# ==============================================================================
+
+
+# ------------------------------------------------------------------------------
+#  REQUIRED — you must set these
+# ------------------------------------------------------------------------------
+
+# bucket_name  —  string  (REQUIRED)
+#   Globally-unique S3 bucket name.
+bucket_name = "iacbazaar-example-bucket-12345"
+
+# ------------------------------------------------------------------------------
+#  OPTIONAL — defaults shown; uncomment a line to override
+# ------------------------------------------------------------------------------
+
+# versioning_enabled  —  bool  (optional, default: true)
+#   Enable object versioning.
+# versioning_enabled = true
+
+# kms_key_arn  —  string  (optional, default: null)
+#   KMS key ARN for SSE-KMS. If null, the AWS-managed aws/s3 key is used.
+# kms_key_arn = null
+
+# access_log_bucket  —  string  (optional, default: null)
+#   Name of a buyer-owned S3 bucket that receives server access logs for this
+#   bucket. Null disables access logging.
+# access_log_bucket = null
+
+# access_log_prefix  —  string  (optional, default: "s3-access-logs/")
+#   Key prefix for server access log objects (used only when access_log_bucket
+#   is set).
+# access_log_prefix = "s3-access-logs/"
+
+# abort_incomplete_multipart_upload_days  —  number  (optional, default: 7)
+#   Days after initiation before incomplete multipart uploads are aborted by the
+#   default lifecycle rule. Set to null to disable the rule and manage
+#   aws_s3_bucket_lifecycle_configuration outside the module.
+#   Constraint: abort_incomplete_multipart_upload_days must be null or at least
+#   1.
+# abort_incomplete_multipart_upload_days = 7
+
+# force_destroy  —  bool  (optional, default: false)
+#   Allow Terraform to destroy a non-empty bucket.
+# force_destroy = false
+
+# tags  —  map  (optional, default: {})
+#   Tags applied to all resources.
+tags = {
+  Environment = "example"
+  ManagedBy   = "iac-bazaar"
+}
