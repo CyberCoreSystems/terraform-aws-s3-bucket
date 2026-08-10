@@ -8,7 +8,7 @@ This module was **applied to a real AWS account, verified, and destroyed** on 20
 
 ```hcl
 module "s3_bucket" {
-  source  = "CyberCoreSystems/s3-bucket/aws"
+  source  = "registry.terraform.io/CyberCoreSystems/s3-bucket/aws"
   version = "~> 1.0"
 
   # See variables.tf for the full input contract.
